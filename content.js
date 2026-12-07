@@ -55,6 +55,21 @@
     #btn img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; border-radius: 50%; }
     .fbk { font-size: 20px; font-weight: 700; color: #b0a0ff; font-family: system-ui; }
 
+    /* stealth mode — hampir invisible */
+    #btn.stealth {
+      opacity: 0.045;
+      box-shadow: none;
+      filter: blur(0.4px) grayscale(0.6);
+      transform: scale(0.88);
+      transition: opacity .4s, transform .4s, filter .4s, box-shadow .4s;
+    }
+    #btn.stealth:hover {
+      opacity: 0.28;
+      filter: none;
+      transform: scale(0.92);
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+
     /* ── panel ── */
     #panel {
       position: fixed;
@@ -234,14 +249,14 @@
   /* ── markup ─────────────────────────────────────────────── */
   const wrap = document.createElement('div');
   wrap.innerHTML = `
-    <button id="btn" title="Wil AI">
+    <button id="btn" title="Wil Ext">
       <img id="bimg" src="${LOGO}" />
     </button>
 
     <div id="panel" class="off">
       <div class="hd">
         <img class="hd-logo" src="${LOGO}" />
-        <span class="hd-name">Wil AI</span>
+        <span class="hd-name">Wil Ext</span>
         <div class="stag" id="stag">
           <span class="sdot"></span>
           <span id="slbl">Samaran OFF</span>
@@ -320,9 +335,11 @@
     if (stealth) {
       stagEl.classList.add('on');
       slblEl.textContent = 'Samaran ON';
+      btnEl.classList.add('stealth');
     } else {
       stagEl.classList.remove('on');
       slblEl.textContent = 'Samaran OFF';
+      btnEl.classList.remove('stealth');
     }
   }
 
